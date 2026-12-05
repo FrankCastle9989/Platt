@@ -8,120 +8,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="navbar.css">
   <style>
-
-    /* --- Barra de Navegación Limpia y Moderna --- */
-    .main-navbar {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #e9ecef;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      padding: 12px 20px;
-    }
-
-    .nav-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .nav-logo {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #ff5722;
-      text-decoration: none;
-      letter-spacing: -0.5px;
-    }
-
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .nav-link {
-      text-decoration: none;
-      color: #212529;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    .nav-link:hover {
-      color: #ff5722;
-    }
-
-    /* Dropdown para Restaurantes */
-    .dropdown {
-      position: relative;
-      display: inline-block;
-    }
-
-    .dropdown-btn {
-      background: #ff5722;
-      color: #ffffff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s ease, transform 0.1s ease;
-    }
-
-    .dropdown-btn:hover {
-      background: #e64a19;
-    }
-
-    .dropdown-btn .arrow {
-      font-size: 0.75rem;
-      transition: transform 0.2s ease;
-    }
-
-    .dropdown-content {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: 110%;
-      background-color: #ffffff;
-      min-width: 200px;
-      box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
-      border-radius: 12px;
-      border: 1px solid #e9ecef;
-      overflow: hidden;
-      z-index: 1001;
-    }
-
-    .dropdown-content a {
-      color: #212529;
-      padding: 12px 16px;
-      text-decoration: none;
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .dropdown-content a:hover {
-      background-color: #fff3e0;
-      color: #ff5722;
-    }
-
-    .dropdown-content.show {
-      display: block;
-      animation: fadeIn 0.2s ease-in-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
     :root {
       --primary-color: #ff5722;
       --primary-hover: #e64a19;
@@ -130,6 +16,8 @@
       --text-color: #212529;
       --gray-light: #e9ecef;
       --gray-text: #6c757d;
+      --whatsapp-color: #25D366;
+      --whatsapp-hover: #1ebe57;
     }
 
     * {
@@ -142,7 +30,7 @@
     body {
       background-color: var(--bg-color);
       color: var(--text-color);
-      padding-bottom: 40px;
+      padding-bottom: 90px;
       display: flex;
       justify-content: center;
     }
@@ -153,59 +41,53 @@
       padding: 15px;
     }
 
-    /* Navbar / Header de Marca */
-    .app-navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 0;
-      margin-bottom: 10px;
-    }
-
-    .brand-logo {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--primary-color);
-      text-decoration: none;
-      letter-spacing: -0.5px;
-    }
-
-    .btn-partner {
-      background-color: transparent;
-      border: 1px solid var(--primary-color);
-      color: var(--primary-color);
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-
-    .btn-partner:hover {
-      background-color: var(--primary-color);
-      color: white;
-    }
-
-    /* Hero Search Box */
+    /* Banner Superior (Directorio o Restaurante Individual) */
     .hero-search-box {
       background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
       border-radius: 16px;
       padding: 25px 20px;
       color: white;
+      margin-top: 15px;
       margin-bottom: 20px;
       box-shadow: 0 4px 15px rgba(255, 87, 34, 0.2);
     }
 
     .hero-search-box h1 {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       margin-bottom: 6px;
     }
 
     .hero-search-box p {
-      font-size: 0.85rem;
-      opacity: 0.9;
+      font-size: 0.88rem;
+      opacity: 0.92;
       margin-bottom: 15px;
+    }
+
+    .rest-info-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .rest-badge-item {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 10px;
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+    }
+
+    .back-dir-link {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 5px 12px;
+      border-radius: 20px;
     }
 
     .search-input-wrapper {
@@ -255,7 +137,7 @@
       border-color: var(--primary-color);
     }
 
-    /* Grid / Lista de Platillos */
+    /* Lista de Platillos */
     .results-header {
       display: flex;
       justify-content: space-between;
@@ -276,11 +158,24 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
       display: flex;
       flex-direction: column;
+      position: relative;
+    }
+
+    .dish-cat-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
     }
 
     .dish-img {
       width: 100%;
-      height: 180px;
+      height: 185px;
       object-fit: cover;
       display: block;
     }
@@ -296,6 +191,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 10px;
     }
 
     .dish-title {
@@ -304,14 +200,16 @@
     }
 
     .dish-price {
-      font-size: 1rem;
-      font-weight: bold;
+      font-size: 1.05rem;
+      font-weight: 800;
       color: var(--primary-color);
+      white-space: nowrap;
     }
 
     .dish-description {
       font-size: 0.85rem;
       color: var(--gray-text);
+      line-height: 1.4;
     }
 
     .restaurant-tag {
@@ -319,10 +217,10 @@
       justify-content: space-between;
       align-items: center;
       background: #fafafa;
-      padding: 8px 12px;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid #f0f0f0;
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
     .restaurant-name {
@@ -335,10 +233,145 @@
       background: var(--primary-color);
       color: white;
       text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.8rem;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
       font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Controles de Carrito en Modo Restaurante */
+    .cart-controls {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-qty {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--primary-color);
+      background: white;
+      color: var(--primary-color);
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-qty.add {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .qty-label {
+      font-weight: bold;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* Barra Flotante de Pedido */
+    .floating-cart-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 30px);
+      max-width: 620px;
+      background: #212529;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 14px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      z-index: 999;
+      cursor: pointer;
+    }
+
+    /* Modal de Resumen de Pedido */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 2000;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: white;
+      width: 100%;
+      max-width: 650px;
+      border-radius: 20px 20px 0 0;
+      padding: 25px 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gray-light);
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f1f1;
+      font-size: 0.92rem;
+    }
+
+    .bank-box {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin: 15px 0;
+    }
+
+    .input-client {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .btn-whatsapp-order {
+      width: 100%;
+      background: var(--whatsapp-color);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-whatsapp-order:hover {
+      background: var(--whatsapp-hover);
     }
 
     .empty-state {
@@ -351,16 +384,14 @@
 <body>
 
 <div class="main-container">
-  <!-- Navbar Top -->
-<!-- Encabezado / Barra de Navegación Principal -->
-<header class="main-navbar">
+  <!-- Barra de Navegación Global -->
   <div id="navbar-container"></div>
-</header>
 
-  <!-- Buscador Hero -->
-  <div class="hero-search-box">
-    <h1>¿Qué se te antoja hoy?</h1>
-    <p>Explora platillos y restaurantes locales registrados en Platt.</p>
+  <!-- Banner Dinámico (Directorio o Restaurante Específico) -->
+  <div class="hero-search-box" id="heroBox">
+    <div id="restHeaderExtras"></div>
+    <h1 id="heroTitle">¿Qué se te antoja hoy?</h1>
+    <p id="heroSubtitle">Explora platillos y restaurantes locales registrados en Platt.</p>
     <div class="search-input-wrapper">
       <input type="text" id="searchInput" class="search-input" placeholder="Buscar por platillo, categoría o restaurante..." oninput="filterItems()">
     </div>
@@ -373,7 +404,7 @@
 
   <!-- Contenedor de Resultados -->
   <div class="results-header">
-    <h2>Platillos Disponibles (<span id="totalDishes">0</span>)</h2>
+    <h2 id="resultsTitle">Platillos Disponibles (<span id="totalDishes">0</span>)</h2>
   </div>
 
   <div id="dishesList">
@@ -381,34 +412,107 @@
   </div>
 </div>
 
-<script>
-  // Manejo del menú desplegable de Restaurante
-function toggleDropdown(event) {
-  event.stopPropagation();
-  const dropdown = document.getElementById("restaurantDropdown");
-  dropdown.classList.toggle("show");
-}
+<!-- Barra Flotante de Carrito (Solo visible en menú de restaurante) -->
+<div class="floating-cart-bar" id="floatingCartBar" onclick="abrirModalPedido()">
+  <div>
+    <strong id="cartCountLabel">0 artículos</strong>
+    <span style="font-size: 0.85rem; opacity: 0.85; display: block;">Ver resumen y pedir</span>
+  </div>
+  <div style="font-size: 1.15rem; font-weight: 800;" id="cartTotalLabel">$0.00 MXN</div>
+</div>
 
-// Cerrar el menú si el usuario hace clic fuera de él
-window.addEventListener("click", function(e) {
-  const dropdown = document.getElementById("restaurantDropdown");
-  if (dropdown && dropdown.classList.contains("show")) {
-    dropdown.classList.remove("show");
-  }
-});
-  // Conexión con Supabase
+<!-- Modal de Confirmación de Pedido por WhatsApp -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3>🛒 Tu Pedido</h3>
+      <button onclick="cerrarModalPedido()" style="background:none; border:none; font-size:1.4rem; cursor:pointer;">✕</button>
+    </div>
+
+    <div id="modalCartItems"></div>
+
+    <div style="display:flex; justify-content:space-between; font-size:1.1rem; font-weight:800; margin:15px 0;">
+      <span>Total a pagar:</span>
+      <span id="modalTotalAmount" style="color:var(--primary-color);">$0.00 MXN</span>
+    </div>
+
+    <!-- Datos Bancarios del Restaurante (si tiene configurados) -->
+    <div id="modalBankInfo"></div>
+
+    <div style="margin-top: 12px;">
+      <input type="text" id="clienteNombre" class="input-client" placeholder="Tu nombre *" required>
+      <input type="text" id="clienteDireccion" class="input-client" placeholder="Dirección de entrega o número de mesa *" required>
+      <input type="text" id="clienteNotas" class="input-client" placeholder="Notas adicionales (ej. sin cebolla, pago con transferencia)">
+    </div>
+
+    <button class="btn-whatsapp-order" onclick="enviarPedidoWhatsApp()">📲 Enviar Pedido por WhatsApp</button>
+  </div>
+</div>
+
+<script>
   const SUPABASE_URL = "https://dfunaefzrkjodyawjflw.supabase.co";
   const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmdW5hZWZ6cmtqb2R5YXdqZmx3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk5NTM0MjIsImV4cCI6MjEwNTUyOTQyMn0.9WfEPYPyUKxvxMp1YHrdJ0F2VhuwnZpFqJb0v3dnax0";
   const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  // Detectar si viene ?id=RESTAURANTE_ID en la URL (desde QR o botón Ver Menú)
+  const urlParams = new URLSearchParams(window.location.search);
+  const currentRestauranteId = urlParams.get('id');
+
   let allDishes = [];
   let selectedCategory = 'Todas';
+  let currentRestaurant = null;
+  let cart = {}; // { platilloId: { item, qty } }
 
-  window.onload = function() {
-    fetchDirectoryData();
+  window.onload = async function() {
+    if (currentRestauranteId) {
+      await loadSingleRestaurantMenu(currentRestauranteId);
+    } else {
+      await fetchDirectoryData();
+    }
   };
 
-  // Consultar Platillos y Restaurantes con JOIN (Incluyendo imagen_url)
+  // MODO 1: Cargar menú de un restaurante específico (?id=...)
+  async function loadSingleRestaurantMenu(restId) {
+    const { data: rest, error: restErr } = await _supabase
+      .from('restaurantes')
+      .select('*')
+      .eq('id', restId)
+      .single();
+
+    if (restErr || !rest) {
+      document.getElementById('dishesList').innerHTML = `<div class="empty-state">Restaurante no encontrado. <a href="index.html">Volver al inicio</a></div>`;
+      return;
+    }
+
+    currentRestaurant = rest;
+    document.title = `${rest.nombre} - Menú Digital | Platt`;
+    document.getElementById('restHeaderExtras').innerHTML = `<a href="index.html" class="back-dir-link">← Ver todos los restaurantes</a>`;
+    document.getElementById('heroTitle').innerText = rest.nombre;
+    document.getElementById('heroSubtitle').innerHTML = `
+      <div class="rest-info-badges">
+        ${rest.direccion ? `<span class="rest-badge-item">📍 ${rest.direccion}</span>` : ''}
+        ${rest.whatsapp ? `<span class="rest-badge-item">📱 Pedidos por WhatsApp</span>` : ''}
+      </div>
+    `;
+    document.getElementById('searchInput').placeholder = `Buscar platillos en ${rest.nombre}...`;
+    document.getElementById('resultsTitle').innerHTML = `Menú de ${rest.nombre} (<span id="totalDishes">0</span>)`;
+
+    const { data: dishes, error: dishErr } = await _supabase
+      .from('platillos')
+      .select('*')
+      .eq('restaurante_id', restId);
+
+    if (dishErr) {
+      document.getElementById('dishesList').innerHTML = `<div class="empty-state">Error al cargar el menú.</div>`;
+      return;
+    }
+
+    allDishes = (dishes || []).filter(d => d.disponible !== false);
+    renderCategories();
+    renderDishes();
+  }
+
+  // MODO 2: Cargar directorio global de platillos y restaurantes
   async function fetchDirectoryData() {
     const { data, error } = await _supabase
       .from('platillos')
@@ -425,8 +529,7 @@ window.addEventListener("click", function(e) {
           nombre,
           direccion
         )
-      `)
-      .eq('disponible', true);
+      `);
 
     if (error) {
       console.error("Error al cargar datos:", error);
@@ -434,7 +537,7 @@ window.addEventListener("click", function(e) {
       return;
     }
 
-    allDishes = data || [];
+    allDishes = (data || []).filter(d => d.disponible !== false);
     renderCategories();
     renderDishes();
   }
@@ -446,8 +549,7 @@ window.addEventListener("click", function(e) {
 
     allDishes.forEach(d => {
       if (d.categoria && d.categoria.trim() !== "") {
-        const cleanCat = d.categoria.trim();
-        categoriesSet.add(cleanCat);
+        categoriesSet.add(d.categoria.trim());
       }
     });
 
@@ -481,11 +583,7 @@ window.addEventListener("click", function(e) {
       const dishDesc = (dish.descripcion || '').toLowerCase().trim();
       const restName = (dish.restaurantes?.nombre || '').toLowerCase().trim();
 
-      const matchesCategory = selectedCategory === 'Todas' || 
-                              dishCat === catTarget || 
-                              dishName.includes(catTarget) ||
-                              dishCat.includes(catTarget);
-
+      const matchesCategory = selectedCategory === 'Todas' || dishCat === catTarget;
       const matchesSearch = dishName.includes(query) || dishDesc.includes(query) || restName.includes(query) || dishCat.includes(query);
 
       return matchesCategory && matchesSearch;
@@ -494,23 +592,45 @@ window.addEventListener("click", function(e) {
     renderDishes(filtered);
   }
 
-  // Renderizar Tarjetas en el DOM (Único bucle)
+  // Renderizar Tarjetas en el DOM
   function renderDishes(dishesToRender = allDishes) {
     const container = document.getElementById('dishesList');
     document.getElementById('totalDishes').innerText = dishesToRender.length;
-
     container.innerHTML = "";
 
     if (dishesToRender.length === 0) {
-      container.innerHTML = `<div class="empty-state">No se encontraron platillos ni restaurantes que coincidan con tu búsqueda.</div>`;
+      container.innerHTML = `<div class="empty-state">No hay platillos disponibles en esta sección.</div>`;
       return;
     }
 
     dishesToRender.forEach(dish => {
       const rest = dish.restaurantes || {};
+      const qtyInCart = cart[dish.id]?.qty || 0;
       const card = document.createElement('div');
       card.className = 'dish-card';
+
+      // Si estamos dentro de un restaurante (?id=...), mostramos controles de agregar al carrito
+      const footerHtml = currentRestauranteId
+        ? `
+          <div class="cart-controls">
+            ${qtyInCart > 0 ? `
+              <button class="btn-qty" onclick="updateCart('${dish.id}', -1)">−</button>
+              <span class="qty-label">${qtyInCart}</span>
+            ` : ''}
+            <button class="btn-qty add" onclick="updateCart('${dish.id}', 1)">+</button>
+          </div>
+        `
+        : `
+          <div class="restaurant-tag">
+            <div>
+              <div class="restaurant-name">📍 ${rest.nombre || 'Restaurante'}</div>
+            </div>
+            <a href="index.html?id=${rest.id}" class="btn-view-menu">Ver Menú →</a>
+          </div>
+        `;
+
       card.innerHTML = `
+        ${dish.categoria ? `<span class="dish-cat-badge">${dish.categoria}</span>` : ''}
         ${dish.imagen_url ? `<img src="${dish.imagen_url}" alt="${dish.nombre}" class="dish-img">` : ''}
         <div class="dish-body">
           <div class="dish-header-info">
@@ -518,20 +638,131 @@ window.addEventListener("click", function(e) {
             <div class="dish-price">$${parseFloat(dish.precio).toFixed(2)} MXN</div>
           </div>
           ${dish.descripcion ? `<div class="dish-description">${dish.descripcion}</div>` : ''}
-          <div class="restaurant-tag">
-            <div>
-              <div class="restaurant-name">📍 ${rest.nombre || 'Restaurante'}</div>
-            </div>
-            <a href="menu.html?id=${rest.id}" class="btn-view-menu">Ver Menú →</a>
-          </div>
+          ${footerHtml}
         </div>
       `;
       container.appendChild(card);
     });
   }
+
+  // Lógica del Carrito
+  function updateCart(dishId, delta) {
+    const dish = allDishes.find(d => d.id == dishId);
+    if (!dish) return;
+
+    if (!cart[dishId]) {
+      cart[dishId] = { item: dish, qty: 0 };
+    }
+
+    cart[dishId].qty += delta;
+    if (cart[dishId].qty <= 0) {
+      delete cart[dishId];
+    }
+
+    updateCartBar();
+    filterItems();
+  }
+
+  function updateCartBar() {
+    const bar = document.getElementById('floatingCartBar');
+    let totalItems = 0;
+    let totalAmount = 0;
+
+    Object.values(cart).forEach(entry => {
+      totalItems += entry.qty;
+      totalAmount += entry.qty * parseFloat(entry.item.precio);
+    });
+
+    if (totalItems > 0) {
+      bar.style.display = 'flex';
+      document.getElementById('cartCountLabel').innerText = `${totalItems} ${totalItems === 1 ? 'platillo' : 'platillos'}`;
+      document.getElementById('cartTotalLabel').innerText = `$${totalAmount.toFixed(2)} MXN`;
+    } else {
+      bar.style.display = 'none';
+    }
+  }
+
+  function abrirModalPedido() {
+    const itemsContainer = document.getElementById('modalCartItems');
+    let totalAmount = 0;
+
+    itemsContainer.innerHTML = Object.values(cart).map(entry => {
+      const subtotal = entry.qty * parseFloat(entry.item.precio);
+      totalAmount += subtotal;
+      return `
+        <div class="cart-item-row">
+          <div><strong>${entry.qty}x</strong> ${entry.item.nombre}</div>
+          <div>$${subtotal.toFixed(2)} MXN</div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('modalTotalAmount').innerText = `$${totalAmount.toFixed(2)} MXN`;
+
+    // Mostrar datos bancarios si el restaurante los configuró en su dashboard
+    const bankContainer = document.getElementById('modalBankInfo');
+    if (currentRestaurant && (currentRestaurant.banco || currentRestaurant.clabe)) {
+      bankContainer.innerHTML = `
+        <div class="bank-box">
+          <strong>🏦 Datos para Transferencia (Opcional):</strong><br>
+          ${currentRestaurant.banco ? `Banco: <b>${currentRestaurant.banco}</b><br>` : ''}
+          ${currentRestaurant.clabe ? `CLABE: <b>${currentRestaurant.clabe}</b>` : ''}
+        </div>
+      `;
+    } else {
+      bankContainer.innerHTML = '';
+    }
+
+    document.getElementById('orderModal').classList.add('show');
+  }
+
+  function cerrarModalPedido() {
+    document.getElementById('orderModal').classList.remove('show');
+  }
+
+  function enviarPedidoWhatsApp() {
+    const nombre = document.getElementById('clienteNombre').value.trim();
+    const direccion = document.getElementById('clienteDireccion').value.trim();
+    const notas = document.getElementById('clienteNotas').value.trim();
+
+    if (!nombre || !direccion) {
+      alert("Por favor ingresa tu nombre y dirección o número de mesa.");
+      return;
+    }
+
+    if (!currentRestaurant || !currentRestaurant.whatsapp) {
+      alert("Este restaurante aún no tiene un número de WhatsApp configurado.");
+      return;
+    }
+
+    let phone = currentRestaurant.whatsapp.replace(/\D/g, '');
+    if (phone.length === 10) phone = '52' + phone;
+
+    let total = 0;
+    let lines = [
+      `¡Hola *${currentRestaurant.nombre}*! 👋 Quiero hacer un pedido desde *Platt*:`,
+      ``
+    ];
+
+    Object.values(cart).forEach(entry => {
+      const sub = entry.qty * parseFloat(entry.item.precio);
+      total += sub;
+      lines.push(`• ${entry.qty}x ${entry.item.nombre} - $${sub.toFixed(2)}`);
+    });
+
+    lines.push(``);
+    lines.push(`*Total:* $${total.toFixed(2)} MXN`);
+    lines.push(`*Cliente:* ${nombre}`);
+    lines.push(`*Entrega / Mesa:* ${direccion}`);
+    if (notas) lines.push(`*Notas:* ${notas}`);
+
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank');
+  }
 </script>
 
 <script src="navbar.js"></script>
+<script src="tawk.js"></script>
 
 </body>
 </html>
