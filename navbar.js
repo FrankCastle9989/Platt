@@ -33,3 +33,5 @@ window.addEventListener("click", function (e) {
     dropdown.classList.remove("show");
   }
 });
+
+<script src="tawk.js"></script>
